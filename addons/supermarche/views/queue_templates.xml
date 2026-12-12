@@ -1,0 +1,63 @@
+<odoo>
+    <template id="queue_kiosk" name="Prendre un ticket">
+        <t t-call="website.layout">
+            <div id="wrap" class="sm-page sm-queue-page">
+                <main class="sm-queue-kiosk container">
+                    <section class="sm-queue-card">
+                        <span class="sm-kicker">Supermarché La Maison</span>
+                        <h1>File d'attente</h1>
+                        <t t-if="ticket and ticket.state in ('waiting', 'called')">
+                            <p class="sm-queue-lead">Votre ticket</p>
+                            <strong class="sm-queue-number" t-esc="ticket.name"/>
+                            <p t-if="ticket.state == 'waiting'">
+                                Votre tour approche. Gardez ce numéro et suivez l'écran d'appel.
+                            </p>
+                            <p t-else="">Votre numéro est appelé. Présentez-vous à la caisse.</p>
+                            <button type="button" class="sm-button sm-button-light"
+                                    data-print-ticket="true">
+                                <i class="fa fa-print me-2"/>Imprimer le ticket
+                            </button>
+                        </t>
+                        <t t-elif="ticket">
+                            <p class="sm-queue-lead">Ticket <strong t-esc="ticket.name"/> terminé</p>
+                            <p>Vous pouvez prendre un nouveau ticket si nécessaire.</p>
+                            <form action="/file-attente/ticket" method="post">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <button type="submit" class="sm-button sm-button-primary">
+                                    Prendre un nouveau ticket
+                                </button>
+                            </form>
+                        </t>
+                        <t t-else="">
+                            <p class="sm-queue-lead">Prenez votre ticket avant de passer en caisse.</p>
+                            <form action="/file-attente/ticket" method="post">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <button type="submit" class="sm-button sm-button-primary">
+                                    <i class="fa fa-ticket me-2"/>Obtenir un ticket
+                                </button>
+                            </form>
+                        </t>
+                    </section>
+                </main>
+            </div>
+        </t>
+    </template>
+
+    <template id="queue_display" name="Affichage de la file d'attente">
+        <t t-call="website.layout">
+            <div id="wrap" class="sm-page sm-queue-page">
+                <main class="sm-queue-display container" aria-live="polite">
+                    <span class="sm-kicker">Supermarché La Maison</span>
+                    <h1>Numéros appelés</h1>
+                    <p class="sm-queue-waiting">
+                        Personnes en attente : <strong data-queue-waiting="">0</strong>
+                    </p>
+                    <div class="sm-queue-called" data-queue-called="">
+                        <p class="sm-queue-empty">Les prochains numéros appelés s'afficheront ici.</p>
+                    </div>
+                    <p class="sm-queue-status" data-queue-status="" role="status"/>
+                </main>
+            </div>
+        </t>
+    </template>
+</odoo>

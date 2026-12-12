@@ -1,2 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_supermarche_banner_user,supermarche.banner user,model_supermarche_banner,base.group_user,1,1,1,1
+access_supermarche_queue_ticket_cashier,supermarche.queue.ticket cashier,model_supermarche_queue_ticket,supermarche.group_supermarche_cashier,1,0,0,0
+access_supermarche_queue_ticket_manager,supermarche.queue.ticket manager,model_supermarche_queue_ticket,supermarche.group_supermarche_manager,1,0,0,0

@@ -44,6 +44,24 @@
         <field name="view_mode">list,form</field>
     </record>
 
+    <record id="supermarche_website_menu_promotions" model="website.menu">
+        <field name="name">Promotions</field>
+        <field name="url">/supermarche#promotions</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="supermarche_website_menu_about" model="website.menu">
+        <field name="name">À propos</field>
+        <field name="url">/a-propos</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">40</field>
+    </record>
+    <function model="website" name="configure_supermarche_identity"/>
+    <function model="website.menu" name="configure_supermarche_navigation"/>
+    <function model="spreadsheet.dashboard" name="configure_supermarche_dashboard"/>
+    <function model="res.company" name="configure_supermarche_company"/>
+    <function model="product.template" name="configure_supermarche_operations"/>
+
     <menuitem
         id="supermarche_menu_root"
         name="Supermarché"

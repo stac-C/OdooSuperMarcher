@@ -122,4 +122,6 @@
         <field name="color">#d89232</field>
         <field name="sequence">20</field>
     </record>
+
+    <function model="product.template" name="configure_supermarche_operations"/>
 </odoo>

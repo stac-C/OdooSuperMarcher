@@ -1,5 +1,40 @@
 <odoo>
-    <template id="home" name="Boutique Supermarché">
+    <template id="supermarche_website_footer" inherit_id="website.layout"
+              name="Pied de page Supermarché" priority="25">
+        <xpath expr="//div[@id='footer']" position="replace">
+            <div id="footer" class="sm-footer" t-if="not no_footer">
+                <div class="container">
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <a href="/" class="sm-footer-brand">Supermarché La Maison</a>
+                            <p>Les essentiels du quotidien, à prix juste. Parcourez nos rayons et faites vos courses en ligne simplement.</p>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <h2>La boutique</h2>
+                            <ul>
+                                <li><a href="/">Accueil</a></li>
+                                <li><a href="/supermarche">Tous les produits</a></li>
+                                <li><a href="/supermarche#promotions">Promotions</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <h2>Votre compte</h2>
+                            <ul>
+                                <li><a href="/a-propos">À propos</a></li>
+                                <li><a href="/contactus">Nous contacter</a></li>
+                                <li><a href="/shop/cart">Mon panier</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//span[hasclass('o_footer_copyright_name')]" position="replace">
+            <span class="o_footer_copyright_name me-2 small">© Supermarché La Maison</span>
+        </xpath>
+    </template>
+
+    <template id="home" name="Accueil">
         <t t-call="website.layout">
             <div id="wrap" class="sm-page">
                 <section class="sm-hero">
@@ -106,18 +141,14 @@
                                             <div class="sm-product-footer">
                                                 <strong t-esc="product.list_price"
                                                         t-options="{'widget': 'monetary', 'display_currency': product.currency_id}"/>
-                                                <form action="/shop/cart/update" method="post">
-                                                    <input type="hidden" name="csrf_token"
-                                                           t-att-value="request.csrf_token()"/>
-                                                    <input type="hidden" name="product_id"
-                                                           t-att-value="product.product_variant_id.id"/>
-                                                    <input type="hidden" name="add_qty" value="1"/>
-                                                    <button type="submit" class="sm-add-button"
-                                                            aria-label="Ajouter au panier">
-                                                        <i class="fa fa-plus"/>
-                                                    </button>
-                                                </form>
+                                                <button type="button" class="sm-add-button sm-add-to-cart"
+                                                        t-att-data-product-id="product.product_variant_id.id"
+                                                        t-att-data-product-template-id="product.id"
+                                                        aria-label="Ajouter au panier">
+                                                    <i class="fa fa-plus"/>
+                                                </button>
                                             </div>
+                                            <p class="sm-cart-feedback" role="status" aria-live="polite"/>
                                         </div>
                                     </article>
                                 </div>
@@ -127,7 +158,7 @@
                 </section>
 
                 <t t-if="banners">
-                    <section class="sm-promotions">
+                    <section id="promotions" class="sm-promotions">
                         <div class="container">
                             <div class="row g-4">
                                 <t t-foreach="banners" t-as="banner">
@@ -150,6 +181,55 @@
                         </div>
                     </section>
                 </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="about" name="À propos de Supermarché La Maison">
+        <t t-call="website.layout">
+            <div id="wrap" class="sm-page sm-about-page">
+                <section class="sm-about-hero">
+                    <div class="container">
+                        <span class="sm-eyebrow">Notre engagement</span>
+                        <h1>De bonnes courses,<br/>en toute simplicité.</h1>
+                        <p>Supermarché La Maison vous accompagne au quotidien avec une sélection de produits essentiels, des prix clairs et une expérience d'achat pratique.</p>
+                        <a href="/supermarche" class="sm-button sm-button-primary">
+                            Découvrir la boutique <i class="fa fa-arrow-right ms-2"/>
+                        </a>
+                    </div>
+                </section>
+                <section class="container sm-about-values">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <article class="sm-about-value">
+                                <i class="fa fa-leaf"/>
+                                <h2>Le choix avec soin</h2>
+                                <p>Des produits sélectionnés pour accompagner les repas et les besoins de chaque jour.</p>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="sm-about-value">
+                                <i class="fa fa-tag"/>
+                                <h2>Des prix lisibles</h2>
+                                <p>Retrouvez les prix et les offres en toute transparence avant de valider votre panier.</p>
+                            </article>
+                        </div>
+                        <div class="col-md-4">
+                            <article class="sm-about-value">
+                                <i class="fa fa-shopping-basket"/>
+                                <h2>Des courses faciles</h2>
+                                <p>Parcourez les rayons, ajoutez vos produits au panier et commandez en ligne simplement.</p>
+                            </article>
+                        </div>
+                    </div>
+                    <div class="sm-about-contact">
+                        <div>
+                            <span class="sm-kicker">Besoin d'aide ?</span>
+                            <h2>Nous sommes à votre écoute.</h2>
+                        </div>
+                        <a href="/contactus" class="sm-button sm-button-primary">Nous contacter</a>
+                    </div>
+                </section>
             </div>
         </t>
     </template>
@@ -186,18 +266,19 @@
                             <p class="sm-detail-description"
                                t-esc="product.description_sale or 'Produit sélectionné avec soin pour la qualité, la fraîcheur et la satisfaction de nos clients.'"/>
 
-                            <form action="/shop/cart/update" method="post" class="sm-detail-cart">
-                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-                                <input type="hidden" name="product_id"
-                                       t-att-value="product.product_variant_id.id"/>
+                            <div class="sm-detail-cart">
                                 <label for="detail_qty">Quantité</label>
                                 <div class="sm-quantity">
-                                    <input id="detail_qty" type="number" name="add_qty" value="1" min="1"/>
-                                    <button type="submit" class="sm-button sm-button-primary">
+                                    <input id="detail_qty" class="sm-cart-quantity" type="number"
+                                           value="1" min="1" step="1"/>
+                                    <button type="button" class="sm-button sm-button-primary sm-add-to-cart"
+                                            t-att-data-product-id="product.product_variant_id.id"
+                                            t-att-data-product-template-id="product.id">
                                         <i class="fa fa-shopping-basket me-2"/>Ajouter au panier
                                     </button>
                                 </div>
-                            </form>
+                                <p class="sm-cart-feedback" role="status" aria-live="polite"/>
+                            </div>
 
                             <div class="sm-detail-trust">
                                 <span><i class="fa fa-check-circle"/> Disponible</span>
