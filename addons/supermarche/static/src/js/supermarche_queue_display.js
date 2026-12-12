@@ -25,6 +25,7 @@ export class SupermarcheQueueDisplay extends Interaction {
             throw new Error(`Queue status request failed: ${response.status}`);
         }
         const state = await response.json();
+        this.el.querySelector("[data-queue-status]").textContent = "";
         this.el.querySelector("[data-queue-waiting]").textContent =
             String(state.waiting_count);
         const calledContainer = this.el.querySelector("[data-queue-called]");
@@ -48,7 +49,6 @@ export class SupermarcheQueueDisplay extends Interaction {
             card.append(label, number);
             calledContainer.append(card);
         }
-        this.el.querySelector("[data-queue-status]").textContent = "";
     }
 
     showError(error) {

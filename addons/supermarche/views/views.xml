@@ -56,6 +56,12 @@
         <field name="parent_id" ref="website.main_menu"/>
         <field name="sequence">40</field>
     </record>
+    <record id="supermarche_website_menu_queue" model="website.menu">
+        <field name="name">File d'attente</field>
+        <field name="url">/file-attente</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">45</field>
+    </record>
     <function model="website" name="configure_supermarche_identity"/>
     <function model="website.menu" name="configure_supermarche_navigation"/>
     <function model="spreadsheet.dashboard" name="configure_supermarche_dashboard"/>

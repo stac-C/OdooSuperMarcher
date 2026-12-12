@@ -2,7 +2,7 @@
 <templates xml:space="preserve">
     <t t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
         <xpath expr="//SelectPartnerButton" position="after">
-            <button t-if="!props.showRemainingButtons"
+            <button t-if="!props.showRemainingButtons || this.pos.isSmallProductScreen"
                     class="btn btn-primary btn-lg flex-shrink-0"
                     t-on-click="callNextSupermarcheTicket">
                 <i class="fa fa-bullhorn me-1"/>

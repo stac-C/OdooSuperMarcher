@@ -105,7 +105,7 @@ class SupermarcheQueueTicket(models.Model):
         for ticket in self:
             if ticket.state != "called":
                 raise UserError(_("Seul un ticket appelé peut être marqué comme servi."))
-            ticket.write({"state": "served", "served_at": fields.Datetime.now()})
+            ticket.sudo().write({"state": "served", "served_at": fields.Datetime.now()})
         return True
 
     def action_mark_absent(self):
@@ -113,7 +113,7 @@ class SupermarcheQueueTicket(models.Model):
         for ticket in self:
             if ticket.state != "called":
                 raise UserError(_("Seul un ticket appelé peut être marqué comme absent."))
-            ticket.write({"state": "absent"})
+            ticket.sudo().write({"state": "absent"})
         return True
 
     def _mark_served_from_pos_order(self, order):

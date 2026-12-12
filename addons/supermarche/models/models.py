@@ -114,3 +114,17 @@ class SupermarcheOperations(models.Model):
         if warehouse:
             fefo = self.env.ref("product_expiry.removal_fefo")
             warehouse.lot_stock_id.write({"removal_strategy_id": fefo.id})
+
+        point_of_sale_configs = self.env["pos.config"].search([
+            ("company_id", "=", self.env.company.id),
+        ])
+        for index, config in enumerate(point_of_sale_configs, start=1):
+            values = {}
+            if config.name.strip().casefold() == "boulangerie":
+                values["name"] = f"Supermarché La Maison - Caisse {index}"
+            if not config.receipt_header:
+                values["receipt_header"] = "Supermarché La Maison"
+            if not config.receipt_footer:
+                values["receipt_footer"] = "Merci de votre visite !\nÀ bientôt."
+            if values:
+                config.write(values)
