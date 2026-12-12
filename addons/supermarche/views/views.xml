@@ -1,60 +1,59 @@
 <odoo>
-  <data>
-    <!-- explicit list view definition -->
-<!--
-    <record model="ir.ui.view" id="supermarche.list">
-      <field name="name">supermarche list</field>
-      <field name="model">supermarche.supermarche</field>
-      <field name="arch" type="xml">
-        <list>
-          <field name="name"/>
-          <field name="value"/>
-          <field name="value2"/>
-        </list>
-      </field>
+    <record id="supermarche_banner_view_list" model="ir.ui.view">
+        <field name="name">supermarche.banner.list</field>
+        <field name="model">supermarche.banner</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="subtitle"/>
+                <field name="label"/>
+                <field name="url"/>
+                <field name="active"/>
+            </list>
+        </field>
     </record>
--->
 
-    <!-- actions opening views on models -->
-<!--
-    <record model="ir.actions.act_window" id="supermarche.action_window">
-      <field name="name">supermarche window</field>
-      <field name="res_model">supermarche.supermarche</field>
-      <field name="view_mode">list,form</field>
+    <record id="supermarche_banner_view_form" model="ir.ui.view">
+        <field name="name">supermarche.banner.form</field>
+        <field name="model">supermarche.banner</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="subtitle"/>
+                            <field name="label"/>
+                        </group>
+                        <group>
+                            <field name="url"/>
+                            <field name="color"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
     </record>
--->
 
-    <!-- server action to the one above -->
-<!--
-    <record model="ir.actions.server" id="supermarche.action_server">
-      <field name="name">supermarche server</field>
-      <field name="model_id" ref="model_supermarche_supermarche"/>
-      <field name="state">code</field>
-      <field name="code">
-        action = {
-          "type": "ir.actions.act_window",
-          "view_mode": "list,form",
-          "res_model": model._name,
-        }
-      </field>
+    <record id="supermarche_banner_action" model="ir.actions.act_window">
+        <field name="name">Bannières promotionnelles</field>
+        <field name="res_model">supermarche.banner</field>
+        <field name="view_mode">list,form</field>
     </record>
--->
 
-    <!-- Top menu item -->
-<!--
-    <menuitem name="supermarche" id="supermarche.menu_root"/>
--->
-    <!-- menu categories -->
-<!--
-    <menuitem name="Menu 1" id="supermarche.menu_1" parent="supermarche.menu_root"/>
-    <menuitem name="Menu 2" id="supermarche.menu_2" parent="supermarche.menu_root"/>
--->
-    <!-- actions -->
-<!--
-    <menuitem name="List" id="supermarche.menu_1_list" parent="supermarche.menu_1"
-              action="supermarche.action_window"/>
-    <menuitem name="Server to list" id="supermarche" parent="supermarche.menu_2"
-              action="supermarche.action_server"/>
--->
-  </data>
+    <menuitem
+        id="supermarche_menu_root"
+        name="Supermarché"
+        sequence="45"
+    />
+    <menuitem
+        id="supermarche_banner_menu"
+        name="Promotions du site"
+        parent="supermarche_menu_root"
+        action="supermarche_banner_action"
+        sequence="10"
+    />
 </odoo>

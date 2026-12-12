@@ -1,30 +1,125 @@
-<odoo>
-    <data>
-<!--
-          <record id="object0" model="supermarche.supermarche">
-            <field name="name">Object 0</field>
-            <field name="value">0</field>
-          </record>
+<odoo noupdate="1">
+    <record id="category_fruits" model="product.public.category">
+        <field name="name">Fruits &amp; Légumes</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="category_epicerie" model="product.public.category">
+        <field name="name">Épicerie</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="category_boissons" model="product.public.category">
+        <field name="name">Boissons</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="category_hygiene" model="product.public.category">
+        <field name="name">Hygiène &amp; Maison</field>
+        <field name="sequence">40</field>
+    </record>
 
-          <record id="object1" model="supermarche.supermarche">
-            <field name="name">Object 1</field>
-            <field name="value">10</field>
-          </record>
+    <record id="product_tomates" model="product.template">
+        <field name="name">Tomates fraîches - 1 kg</field>
+        <field name="description_sale">Tomates rouges de qualité, idéales pour salades et sauces maison.</field>
+        <field name="list_price">2.90</field>
+        <field name="standard_price">1.45</field>
+        <field name="type">consu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">100</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('category_fruits')])]"/>
+    </record>
+    <record id="product_bananes" model="product.template">
+        <field name="name">Bananes mûres - 1 kg</field>
+        <field name="description_sale">Bananes savoureuses, riches en énergie et parfaites au quotidien.</field>
+        <field name="list_price">3.20</field>
+        <field name="standard_price">1.60</field>
+        <field name="type">consu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">90</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('category_fruits')])]"/>
+    </record>
+    <record id="product_riz" model="product.template">
+        <field name="name">Riz parfumé - 5 kg</field>
+        <field name="description_sale">Riz parfumé, grains longs et tendres pour tous les repas.</field>
+        <field name="list_price">14.50</field>
+        <field name="standard_price">8.20</field>
+        <field name="type">consu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">80</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('category_epicerie')])]"/>
+    </record>
+    <record id="product_huile" model="product.template">
+        <field name="name">Huile végétale - 1 L</field>
+        <field name="description_sale">Huile polyvalente pour la cuisine quotidienne.</field>
+        <field name="list_price">5.80</field>
+        <field name="standard_price">3.10</field>
+        <field name="type">consu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">70</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('category_epicerie')])]"/>
+    </record>
+    <record id="product_jus" model="product.template">
+        <field name="name">Jus d'ananas - 1 L</field>
+        <field name="description_sale">Boisson fruitée à servir fraîche, avec 35 % de jus d'ananas.</field>
+        <field name="list_price">4.60</field>
+        <field name="standard_price">2.40</field>
+        <field name="type">consu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">95</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('category_boissons')])]"/>
+    </record>
+    <record id="product_eau" model="product.template">
+        <field name="name">Pack eau minérale - 6 x 1,5 L</field>
+        <field name="description_sale">Pack familial d'eau minérale naturelle.</field>
+        <field name="list_price">5.40</field>
+        <field name="standard_price">3.20</field>
+        <field name="type">consu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">85</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('category_boissons')])]"/>
+    </record>
+    <record id="product_savon" model="product.template">
+        <field name="name">Savon liquide - 500 ml</field>
+        <field name="description_sale">Savon liquide délicat pour les mains, parfum frais et citronné.</field>
+        <field name="list_price">3.50</field>
+        <field name="standard_price">1.70</field>
+        <field name="type">consu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">60</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('category_hygiene')])]"/>
+    </record>
+    <record id="product_lessive" model="product.template">
+        <field name="name">Lessive liquide - 2 L</field>
+        <field name="description_sale">Lessive concentrée offrant jusqu'à 30 lavages efficaces.</field>
+        <field name="list_price">8.90</field>
+        <field name="standard_price">5.20</field>
+        <field name="type">consu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="is_published" eval="True"/>
+        <field name="website_sequence">55</field>
+        <field name="public_categ_ids" eval="[(6, 0, [ref('category_hygiene')])]"/>
+    </record>
 
-          <record id="object2" model="supermarche.supermarche">
-            <field name="name">Object 2</field>
-            <field name="value">20</field>
-          </record>
-
-          <record id="object3" model="supermarche.supermarche">
-            <field name="name">Object 3</field>
-            <field name="value">30</field>
-          </record>
-
-          <record id="object4" model="supermarche.supermarche">
-            <field name="name">Object 4</field>
-            <field name="value">40</field>
-          </record>
--->
-    </data>
+    <record id="banner_frais" model="supermarche.banner">
+        <field name="name">-15 % sur les fruits frais</field>
+        <field name="subtitle">Une alimentation saine à prix doux cette semaine.</field>
+        <field name="label">Voir les fruits</field>
+        <field name="url">/supermarche</field>
+        <field name="color">#167d45</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="banner_epicerie" model="supermarche.banner">
+        <field name="name">Votre garde-manger bien rempli</field>
+        <field name="subtitle">Riz, huiles et essentiels livrés directement chez vous.</field>
+        <field name="label">Voir l'épicerie</field>
+        <field name="url">/supermarche</field>
+        <field name="color">#d89232</field>
+        <field name="sequence">20</field>
+    </record>
 </odoo>

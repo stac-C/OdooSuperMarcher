@@ -1,24 +1,251 @@
 <odoo>
-    <data>
-<!--
-        <template id="listing">
-          <ul>
-            <li t-foreach="objects" t-as="object">
-              <a t-attf-href="#{ root }/objects/#{ object.id }">
-                <t t-esc="object.display_name"/>
-              </a>
-            </li>
-          </ul>
-        </template>
-        <template id="object">
-          <h1><t t-esc="object.display_name"/></h1>
-          <dl>
-            <t t-foreach="object._fields" t-as="field">
-              <dt><t t-esc="field"/></dt>
-              <dd><t t-esc="object[field]"/></dd>
-            </t>
-          </dl>
-        </template>
--->
-    </data>
+    <template id="home" name="Boutique Supermarché">
+        <t t-call="website.layout">
+            <div id="wrap" class="sm-page">
+                <section class="sm-hero">
+                    <div class="container sm-hero-inner">
+                        <div class="sm-hero-copy">
+                            <span class="sm-eyebrow">Livraison locale • Qualité garantie</span>
+                            <h1>Les essentiels du quotidien,<br/>à prix juste.</h1>
+                            <p>Fruits frais, garde-manger, boissons et produits du quotidien livrés chez vous.</p>
+                            <form class="sm-search" action="/supermarche" method="get">
+                                <i class="fa fa-search"/>
+                                <input type="search" name="search" t-att-value="search_term"
+                                       placeholder="Rechercher un produit..."/>
+                                <button type="submit">Rechercher</button>
+                            </form>
+                        </div>
+                        <t t-set="featured_banner" t-value="banners[:1]"/>
+                        <div class="sm-hero-card">
+                            <t t-if="featured_banner">
+                                <span class="sm-promo-label">Promotion du jour</span>
+                                <h2 t-esc="featured_banner[0].name"/>
+                                <p t-esc="featured_banner[0].subtitle"/>
+                                <a t-att-href="featured_banner[0].url or '/supermarche'"
+                                   class="sm-button sm-button-light">
+                                    <t t-esc="featured_banner[0].label or 'Découvrir'"/>
+                                    <i class="fa fa-arrow-right ms-2"/>
+                                </a>
+                            </t>
+                            <t t-else="">
+                                <span class="sm-promo-label">Nos meilleures offres</span>
+                                <h2>Votre panier,<br/>préféré au juste prix.</h2>
+                                <a href="#catalogue" class="sm-button sm-button-light">Voir le catalogue</a>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sm-benefits">
+                    <div class="container">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="sm-benefit"><i class="fa fa-leaf"/><div><strong>Produits frais</strong><span>Sélectionnés chaque jour</span></div></div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="sm-benefit"><i class="fa fa-truck"/><div><strong>Livraison rapide</strong><span>À domicile ou au bureau</span></div></div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="sm-benefit"><i class="fa fa-shield"/><div><strong>Paiement sécurisé</strong><span>Transactions protégées</span></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="catalogue" class="sm-catalogue">
+                    <div class="container">
+                        <div class="sm-section-heading">
+                            <div>
+                                <span class="sm-kicker">Nos rayons</span>
+                                <h2 t-if="not selected_category and not search_term">Le meilleur de vos courses</h2>
+                                <h2 t-if="selected_category" t-esc="selected_category.name"/>
+                                <h2 t-if="search_term">Résultats pour « <t t-esc="search_term"/> »</h2>
+                            </div>
+                            <a href="/supermarche" class="sm-link">Tout afficher <i class="fa fa-arrow-right ms-1"/></a>
+                        </div>
+
+                        <div class="sm-category-list" aria-label="Filtrer par rayon">
+                            <a t-att-class="'sm-category-pill active' if not selected_category else 'sm-category-pill'"
+                               href="/supermarche">Tous</a>
+                            <t t-foreach="categories" t-as="category_item">
+                                <a t-att-href="'/supermarche?category=%s' % category_item.id"
+                                   t-att-class="'sm-category-pill active' if selected_category and selected_category.id == category_item.id else 'sm-category-pill'"
+                                   t-esc="category_item.name"/>
+                            </t>
+                        </div>
+
+                        <t t-if="not products">
+                            <div class="sm-empty">
+                                <i class="fa fa-search"/>
+                                <h3>Aucun produit trouvé</h3>
+                                <p>Essayez une autre recherche ou consultez tous nos rayons.</p>
+                                <a href="/supermarche" class="sm-button sm-button-primary">Voir tous les produits</a>
+                            </div>
+                        </t>
+
+                        <div class="row g-4">
+                            <t t-foreach="products" t-as="product">
+                                <div class="col-6 col-md-4 col-lg-3">
+                                    <article class="sm-product-card">
+                                        <a t-att-href="'/supermarche/produit/%s' % product.id"
+                                           class="sm-product-image">
+                                            <t t-if="product.image_128">
+                                                <img t-att-src="image_data_uri(product.image_128)"
+                                                     t-att-alt="product.name"/>
+                                            </t>
+                                            <t t-else="">
+                                                <span class="sm-product-monogram"
+                                                      t-esc="product.name[:1].upper()"/>
+                                            </t>
+                                        </a>
+                                        <div class="sm-product-body">
+                                            <span class="sm-product-category"
+                                                  t-esc="product.public_categ_ids[:1].name if product.public_categ_ids else 'Essentiel'"/>
+                                            <a t-att-href="'/supermarche/produit/%s' % product.id"
+                                               class="sm-product-name" t-esc="product.name"/>
+                                            <div class="sm-product-footer">
+                                                <strong t-esc="product.list_price"
+                                                        t-options="{'widget': 'monetary', 'display_currency': product.currency_id}"/>
+                                                <form action="/shop/cart/update" method="post">
+                                                    <input type="hidden" name="csrf_token"
+                                                           t-att-value="request.csrf_token()"/>
+                                                    <input type="hidden" name="product_id"
+                                                           t-att-value="product.product_variant_id.id"/>
+                                                    <input type="hidden" name="add_qty" value="1"/>
+                                                    <button type="submit" class="sm-add-button"
+                                                            aria-label="Ajouter au panier">
+                                                        <i class="fa fa-plus"/>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+
+                <t t-if="banners">
+                    <section class="sm-promotions">
+                        <div class="container">
+                            <div class="row g-4">
+                                <t t-foreach="banners" t-as="banner">
+                                    <div class="col-md-6">
+                                        <article class="sm-promo-card"
+                                                 t-att-style="'background:' + (banner.color or '#167d45')">
+                                            <div>
+                                                <span>Offre spéciale</span>
+                                                <h3 t-esc="banner.name"/>
+                                                <p t-esc="banner.subtitle"/>
+                                            </div>
+                                            <a t-att-href="banner.url or '/supermarche'">
+                                                <t t-esc="banner.label or 'Découvrir'"/>
+                                                <i class="fa fa-arrow-right ms-2"/>
+                                            </a>
+                                        </article>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </section>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="product_detail" name="Fiche produit Supermarché">
+        <t t-call="website.layout">
+            <div id="wrap" class="sm-page sm-detail-page">
+                <div class="container sm-breadcrumb">
+                    <a href="/supermarche">Boutique</a>
+                    <i class="fa fa-angle-right"/>
+                    <span t-esc="product.name"/>
+                </div>
+
+                <section class="container sm-detail">
+                    <div class="row g-5 align-items-start">
+                        <div class="col-lg-6">
+                            <div class="sm-detail-image">
+                                <t t-if="product.image_1024">
+                                    <img t-att-src="image_data_uri(product.image_1024)"
+                                         t-att-alt="product.name"/>
+                                </t>
+                                <t t-else="">
+                                    <span t-esc="product.name[:1].upper()"/>
+                                </t>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <span class="sm-kicker"
+                                  t-esc="product.public_categ_ids[:1].name if product.public_categ_ids else 'Nos essentiels'"/>
+                            <h1 t-esc="product.name"/>
+                            <div class="sm-detail-price"
+                                 t-esc="product.list_price"
+                                 t-options="{'widget': 'monetary', 'display_currency': product.currency_id}"/>
+                            <p class="sm-detail-description"
+                               t-esc="product.description_sale or 'Produit sélectionné avec soin pour la qualité, la fraîcheur et la satisfaction de nos clients.'"/>
+
+                            <form action="/shop/cart/update" method="post" class="sm-detail-cart">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="hidden" name="product_id"
+                                       t-att-value="product.product_variant_id.id"/>
+                                <label for="detail_qty">Quantité</label>
+                                <div class="sm-quantity">
+                                    <input id="detail_qty" type="number" name="add_qty" value="1" min="1"/>
+                                    <button type="submit" class="sm-button sm-button-primary">
+                                        <i class="fa fa-shopping-basket me-2"/>Ajouter au panier
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div class="sm-detail-trust">
+                                <span><i class="fa fa-check-circle"/> Disponible</span>
+                                <span><i class="fa fa-truck"/> Livraison locale</span>
+                                <span><i class="fa fa-shield"/> Paiement sécurisé</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <t t-if="related_products">
+                    <section class="sm-catalogue sm-related">
+                        <div class="container">
+                            <div class="sm-section-heading">
+                                <div>
+                                    <span class="sm-kicker">Vous pourriez aimer</span>
+                                    <h2>Produits similaires</h2>
+                                </div>
+                            </div>
+                            <div class="row g-4">
+                                <t t-foreach="related_products" t-as="related">
+                                    <div class="col-6 col-md-3">
+                                        <article class="sm-product-card">
+                                            <a t-att-href="'/supermarche/produit/%s' % related.id"
+                                               class="sm-product-image">
+                                                <t t-if="related.image_128">
+                                                    <img t-att-src="image_data_uri(related.image_128)"
+                                                         t-att-alt="related.name"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <span class="sm-product-monogram"
+                                                          t-esc="related.name[:1].upper()"/>
+                                                </t>
+                                            </a>
+                                            <div class="sm-product-body">
+                                                <a t-att-href="'/supermarche/produit/%s' % related.id"
+                                                   class="sm-product-name" t-esc="related.name"/>
+                                                <strong t-esc="related.list_price"
+                                                        t-options="{'widget': 'monetary', 'display_currency': related.currency_id}"/>
+                                            </div>
+                                        </article>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </section>
+                </t>
+            </div>
+        </t>
+    </template>
 </odoo>
