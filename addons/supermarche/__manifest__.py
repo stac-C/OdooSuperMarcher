@@ -15,8 +15,6 @@ catalogue, rayons, recherche, fiches produits, panier et promotions.
         "security/ir.model.access.csv",
         "views/views.xml",
         "views/templates.xml",
-    ],
-    "demo": [
         "demo/demo.xml",
     ],
     "assets": {
