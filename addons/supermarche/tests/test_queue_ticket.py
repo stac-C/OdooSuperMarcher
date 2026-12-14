@@ -4,6 +4,12 @@ from odoo.tests import TransactionCase, tagged
 
 @tagged("post_install", "-at_install")
 class TestSupermarcheQueueTicket(TransactionCase):
+    def test_pos_order_loads_queue_ticket_field(self):
+        config = self.env["pos.config"].search([], limit=1)
+        fields = self.env["pos.order"]._load_pos_data_fields(config)
+
+        self.assertIn("supermarche_queue_ticket_id", fields)
+
     def test_ticket_is_reused_while_waiting_or_called(self):
         digest = "waiting-session-digest"
         first = self.env["supermarche.queue.ticket"].issue_for_session(digest)

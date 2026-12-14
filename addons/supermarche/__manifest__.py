@@ -14,7 +14,6 @@ catalogue, rayons, recherche, fiches produits, panier et promotions.
         "base",
         "website",
         "website_sale",
-        "spreadsheet_dashboard_website_sale",
         "point_of_sale",
         "purchase",
         "account",

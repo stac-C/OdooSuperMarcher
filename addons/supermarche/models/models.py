@@ -44,18 +44,6 @@ class SupermarcheWebsite(models.Model):
         })
 
 
-class SupermarcheDashboard(models.Model):
-    _inherit = "spreadsheet.dashboard"
-
-    @api.model
-    def configure_supermarche_dashboard(self):
-        dashboard = self.env.ref(
-            "spreadsheet_dashboard_website_sale.spreadsheet_dashboard_ecommerce"
-        )
-        dashboard.with_context(lang="en_US").write({"name": "Online Store"})
-        dashboard.with_context(lang="fr_CA").write({"name": "Boutique en ligne"})
-
-
 class SupermarcheCompany(models.Model):
     _inherit = "res.company"
 

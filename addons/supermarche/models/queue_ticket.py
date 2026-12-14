@@ -172,6 +172,13 @@ class SupermarchePosOrder(models.Model):
         readonly=True,
     )
 
+    @api.model
+    def _load_pos_data_fields(self, config):
+        return [
+            *super()._load_pos_data_fields(config),
+            "supermarche_queue_ticket_id",
+        ]
+
     _supermarche_queue_ticket_unique_order = models.Constraint(
         "UNIQUE(supermarche_queue_ticket_id)",
         "Un ticket de file ne peut être associé qu'à une seule commande.",
